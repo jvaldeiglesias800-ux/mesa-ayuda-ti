@@ -1,0 +1,4 @@
+body { font-family: 'Inter', sans-serif; background-color: #F1F5F9; }
+    .tab-active { background-color: #0284C7; color: #FFFFFF; font-weight: 700; }
+    .tab-inactive { color: #94A3B8; }
+    .tab-inactive:hover { background-color: #1E293B; color: #FFFFFF; }

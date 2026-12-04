@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mesa de Ayuda TI | Panacea Consultores S.A. - Crosland</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="text-slate-800 antialiased">
+<div id="app-principal" class="hidden">
+    <!-- BARRA SUPERIOR CORPORATIVA -->
+    <header class="bg-slate-900 text-white h-16 px-6 flex items-center justify-between border-b border-slate-800 sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <div class="bg-sky-500 text-slate-950 font-black px-2.5 py-1 rounded text-sm tracking-wider">PANACEA</div>
+        <span class="text-slate-400 text-xs font-semibold hidden sm:inline">CONSULTORES S.A.</span>
+        <span class="bg-slate-800 border border-slate-700 text-slate-200 text-xs px-3 py-1 rounded-full ml-2">
+          Cuenta: <strong class="text-sky-400">Crosland Perú</strong>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="hidden md:flex items-center gap-2 bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 text-xs font-semibold px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Motor Autoasignación: ACTIVO
+        </div>
+        <!-- Perfil Activo -->
+        <div class="flex items-center gap-2.5 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+          <div id="user-avatar" class="w-7 h-7 rounded-full bg-sky-600 flex items-center justify-center font-bold text-xs">JV</div>
+          <div class="text-left">
+            <p id="user-nombre" class="text-xs font-bold leading-none">Usuario</p>
+            <p id="user-rol-badge" class="text-[10px] text-sky-400 font-semibold mt-0.5">Rol</p>
+          </div>
+        </div>
+        <button data-action="cerrarSesion" class="bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+          Salir
+        </button>
+      </div>
+    </header>
+    <div class="flex min-h-[calc(100vh-4rem)]">
+      <!-- MENÚ LATERAL DINÁMICO SEGÚN ROL -->
+      <aside class="w-64 bg-slate-900 text-white p-4 flex flex-col justify-between shrink-0">
+        <nav class="space-y-1.5" id="menu-navegacion">
+          <button data-action="cambiarVista" data-arg="dashboard" id="btn-dashboard" class="w-full text-left px-4 py-2.5 rounded-lg text-sm transition flex items-center gap-3 tab-active">
+            <span>📊</span> Dashboard General
+          </button>
+          <button data-action="cambiarVista" data-arg="bandeja" id="btn-bandeja" class="w-full text-left px-4 py-2.5 rounded-lg text-sm transition flex items-center gap-3 tab-inactive">
+            <span>📥</span> <span id="lbl-bandeja">Bandeja de Incidentes</span>
+          </button>
+          <button data-action="cambiarVista" data-arg="nuevo" id="btn-nuevo" class="w-full text-left px-4 py-2.5 rounded-lg text-sm transition flex items-center gap-3 tab-inactive">
+            <span>➕</span> Nuevo Requerimiento
+          </button>
+          <button data-action="cambiarVista" data-arg="tecnicos" id="btn-tecnicos" class="w-full text-left px-4 py-2.5 rounded-lg text-sm transition flex items-center gap-3 tab-inactive">
+            <span>👥</span> Capacidad y Turnos
+          </button>
+          <button data-action="cambiarVista" data-arg="historial" id="btn-historial" class="w-full text-left px-4 py-2.5 rounded-lg text-sm transition flex items-center gap-3 tab-inactive">
+            <span>📜</span> Auditoría e Historial
+          </button>
+        </nav>
+        <div class="pt-4 border-t border-slate-800 space-y-2">
+          <div class="bg-slate-800/60 p-3 rounded-lg text-[11px] text-slate-400">
+            <p class="font-bold text-slate-200 mb-0.5">Permisos de Perfil:</p>
+            <p id="permisos-descripcion">Acceso completo al sistema.</p>
+          </div>
+          <button data-action="resetearDemo" class="w-full text-xs text-slate-400 hover:text-white bg-slate-800/70 hover:bg-slate-800 py-2 px-3 rounded-lg transition">
+            🔄 Reiniciar Datos Demo
+          </button>
+        </div>
+      </aside>
+      <!-- CONTENIDO PRINCIPAL -->
+      <main class="flex-1 p-6 max-w-7xl mx-auto">
+        <!-- VISTA 1: DASHBOARD GENERAL -->
+        <section id="vista-dashboard" class="space-y-6">
+          <div class="flex flex-wrap justify-between items-center gap-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900">Panel de Control Operativo TI</h1>
+              <p class="text-sm text-slate-500">Monitoreo en tiempo real de SLA, carga de especialistas y despacho automático.</p>
+            </div>
+            <button data-action="cambiarVista" data-arg="nuevo" class="bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm px-4 py-2.5 rounded-lg shadow-sm transition">
+              + Registrar Ticket Crosland
+            </button>
+          </div>
+          <!-- CARDS DE MÉTRICAS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-xl border border-slate-200 border-t-4 border-t-sky-500 shadow-sm">
+              <p class="text-xs font-bold text-slate-400 uppercase">Tickets Activos</p>
+              <p id="kpi-activos" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+              <p class="text-xs text-slate-500 mt-1">En cola de atención Crosland</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-slate-200 border-t-4 border-t-emerald-500 shadow-sm">
+              <p class="text-xs font-bold text-slate-400 uppercase">Cumplimiento SLA</p>
+              <p id="kpi-sla" class="text-3xl font-extrabold text-emerald-600 mt-1">95.2%</p>
+              <p class="text-xs text-emerald-600 font-medium mt-1">Meta contractual: &gt; 90%</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-slate-200 border-t-4 border-t-amber-500 shadow-sm">
+              <p class="text-xs font-bold text-slate-400 uppercase">Tiempo Medio (MTTR)</p>
+              <p class="text-3xl font-extrabold text-slate-900 mt-1">1.8 h</p>
+              <p class="text-xs text-slate-500 mt-1">Objetivo máximo: 3.0 h</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl border border-slate-200 border-t-4 border-t-indigo-500 shadow-sm">
+              <p class="text-xs font-bold text-slate-400 uppercase">Autoasignación</p>
+              <p class="text-3xl font-extrabold text-indigo-600 mt-1">100%</p>
+              <p class="text-xs text-slate-500 mt-1">Despacho algorítmico sin demora</p>
+            </div>
+          </div>
+          <!-- TABLA RÁPIDA + CARGA DE TÉCNICOS -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
+                <h2 class="font-bold text-slate-800 text-sm">Últimos Tickets Ingresados</h2>
+                <button data-action="cambiarVista" data-arg="bandeja" class="text-xs font-semibold text-sky-600 hover:underline">Ver todos &rarr;</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-slate-50 text-slate-500 uppercase border-b border-slate-200">
+                    <tr>
+                      <th class="py-3 px-4">Código</th>
+                      <th class="py-3 px-4">Asunto / Área</th>
+                      <th class="py-3 px-4">Especialista</th>
+                      <th class="py-3 px-4">Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabla-dashboard-body" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+              <h2 class="font-bold text-slate-800 text-sm mb-1">Carga Activa por Especialista</h2>
+              <p class="text-xs text-slate-400 mb-4">Evaluación en vivo del motor de balanceo</p>
+              <div id="lista-carga-dashboard" class="space-y-4"></div>
+            </div>
+          </div>
+        </section>
+        <!-- VISTA 2: BANDEJA DE INCIDENTES -->
+        <section id="vista-bandeja" class="hidden space-y-5">
+          <div class="flex flex-wrap justify-between items-center gap-4">
+            <div>
+              <h1 id="titulo-bandeja" class="text-2xl font-extrabold text-slate-900">Bandeja de Incidentes & Requerimientos</h1>
+              <p id="subtitulo-bandeja" class="text-sm text-slate-500">Gestión operativa, trazabilidad de asignación y cierre con causa raíz.</p>
+            </div>
+            <div class="flex gap-2">
+              <input type="text" id="buscador-tickets" data-filter placeholder="Buscar código, asunto o técnico..." class="text-xs border border-slate-300 rounded-lg px-3 py-2 w-60 focus:outline-none focus:border-sky-500 bg-white">
+              <select id="filtro-estado" data-filter class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white">
+                <option value="TODOS">Estado: Todos</option>
+                <option value="ASIGNADO">Asignado</option>
+                <option value="EN PROCESO">En Proceso</option>
+                <option value="EN ESPERA">En Espera</option>
+                <option value="RESUELTO">Resuelto</option>
+              </select>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-slate-800 text-white uppercase">
+                  <tr>
+                    <th class="py-3.5 px-4">Código</th>
+                    <th class="py-3.5 px-4">Solicitante (Crosland)</th>
+                    <th class="py-3.5 px-4">Servicio y Asunto</th>
+                    <th class="py-3.5 px-4">Especialista Asignado</th>
+                    <th class="py-3.5 px-4">Criterio Algoritmo</th>
+                    <th class="py-3.5 px-4">Estado</th>
+                    <th class="py-3.5 px-4 text-right">Operación</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-bandeja-body" class="divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <!-- VISTA 3: NUEVO REQUERIMIENTO (MOTOR AUTOASIGNACIÓN) -->
+        <section id="vista-nuevo" class="hidden max-w-3xl mx-auto">
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+              <span class="bg-sky-100 text-sky-700 text-[11px] font-bold px-2.5 py-1 rounded uppercase">Portal Autoservicio Crosland</span>
+              <h1 class="text-xl font-extrabold text-slate-900 mt-2">Registrar Nueva Incidencia o Requerimiento</h1>
+              <p class="text-xs text-slate-500 mt-1">Al enviar, el algoritmo evaluará especialidad, turno vigente y carga actual para asignar automáticamente.</p>
+            </div>
+            <form data-submit="registrarTicket" class="space-y-4 text-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nombre del Solicitante *</label>
+                  <input type="text" id="inp-nombre" required placeholder="Ej. Jorge Alva" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-sky-500 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Área Corporativa (Crosland) *</label>
+                  <select id="inp-area" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs bg-white">
+                    <option>Contabilidad y Finanzas</option>
+                    <option>Comercial y Ventas</option>
+                    <option>Logística y Almacenes</option>
+                    <option>Recursos Humanos</option>
+                    <option>Operaciones TI</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Catálogo de Servicio TI *</label>
+                  <select id="inp-servicio" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs bg-white">
+                    <option value="BI">Business Intelligence (Power BI / DAX)</option>
+                    <option value="BD">Base de Datos SQL Server / ETL</option>
+                    <option value="ERP">ERP Crosland / SAP HANA</option>
+                    <option value="RED">Redes, VPN y Conectividad</option>
+                    <option value="N1">Soporte Nivel 1, Accesos y Hardware</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Prioridad / Urgencia (SLA) *</label>
+                  <select id="inp-prioridad" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs bg-white">
+                    <option value="Alta">Alta (SLA Objetivo: 2 Horas)</option>
+                    <option value="Media">Media (SLA Objetivo: 4 Horas)</option>
+                    <option value="Baja">Baja (SLA Objetivo: 8 Horas)</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Asunto Breve de la Incidencia *</label>
+                <input type="text" id="inp-asunto" required placeholder="Ej. Error de actualización en reporte comercial Power BI" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-sky-500 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Descripción Detallada *</label>
+                <textarea id="inp-descripcion" rows="3" required placeholder="Describe el mensaje de error o requerimiento técnico..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs focus:border-sky-500 focus:outline-none"></textarea>
+              </div>
+              <div class="pt-3 flex justify-end gap-3">
+                <button type="submit" class="px-6 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm">
+                  ⚡ Registrar y Autoasignar Ticket
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+        <!-- VISTA 4: CAPACIDAD Y TURNOS (LEY 31572) -->
+        <section id="vista-tecnicos" class="hidden space-y-5">
+          <div>
+            <h1 class="text-2xl font-extrabold text-slate-900">Especialistas TI & Control de Turnos</h1>
+            <p class="text-sm text-slate-500">Simulación de disponibilidad horaria (Cumplimiento de desconexión digital - Ley N.° 31572).</p>
+          </div>
+          <div id="grid-tecnicos" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+        <!-- VISTA 5: HISTORIAL Y AUDITORÍA -->
+        <section id="vista-historial" class="hidden space-y-5">
+          <div>
+            <h1 class="text-2xl font-extrabold text-slate-900">Bitácora de Trazabilidad y Auditoría</h1>
+            <p class="text-sm text-slate-500">Registro cronológico inmutable de asignaciones, transiciones y resoluciones.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+            <div id="lista-historial" class="space-y-3 text-xs"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <!-- MODAL: RESULTADO DEL ALGORITMO DE AUTOASIGNACIÓN -->
+  <div id="modal-algoritmo" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <div class="flex items-center gap-3 text-emerald-600 mb-3">
+        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-lg font-bold">✓</div>
+        <div>
+          <h3 class="font-extrabold text-slate-900 text-base">Despacho Automático Completado</h3>
+          <p id="mod-codigo" class="text-xs font-bold text-sky-600">TK-2026-0000</p>
+        </div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-xs text-slate-700 my-4">
+        <p><strong>1. Filtro Especialidad:</strong> <span id="mod-esp" class="text-slate-900"></span></p>
+        <p><strong>2. Validación Turno Activo:</strong> <span class="text-emerald-700 font-semibold">Verificado (En horario)</span></p>
+        <p><strong>3. Balanceo de Carga:</strong> <span id="mod-criterio" class="text-slate-900"></span></p>
+        <div class="pt-2 border-t border-slate-200 mt-2">
+          <p class="text-[11px] text-slate-500 uppercase font-bold">Especialista Asignado:</p>
+          <p id="mod-tecnico" class="text-base font-extrabold text-slate-900"></p>
+        </div>
+      </div>
+      <button data-action="cerrarModalAlgoritmo" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-2.5 rounded-lg">
+        Entendido, ver seguimiento
+      </button>
+    </div>
+  </div>
+  <!-- MODAL: RESOLUCIÓN Y CIERRE DE TICKET -->
+  <div id="modal-resolver" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="font-extrabold text-slate-900 text-lg">Atención y Cierre de Ticket</h3>
+      <p id="res-subtitulo" class="text-xs text-slate-500 mb-4"></p>
+      <form data-submit="confirmarResolucion" class="space-y-3 text-xs">
+        <input type="hidden" id="res-id">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Diagnóstico Técnico *</label>
+          <textarea id="res-diagnostico" rows="2" required placeholder="Ej. Se identificó credencial caducada en el Gateway On-Premise..." class="w-full border border-slate-300 rounded-lg p-2.5 focus:border-sky-500 focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Causa Raíz y Solución Aplicada (ITIL) *</label>
+          <textarea id="res-causa" rows="2" required placeholder="Ej. Renovación de token de acceso y validación de conectividad exitosa." class="w-full border border-slate-300 rounded-lg p-2.5 focus:border-sky-500 focus:outline-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" data-action="cerrarModalResolver" class="px-4 py-2 rounded-lg border border-slate-300 font-semibold text-slate-600">Cancelar</button>
+          <button type="button" data-action="marcarEnProceso" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold">Pasar a En Proceso</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">✓ Cerrar y Resolver</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- MODAL: VER DETALLE DE SOLUCIÓN (SOLICITANTE / AUDITORÍA) -->
+  <div id="modal-detalle" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 text-xs space-y-3">
+      <h3 id="det-codigo" class="font-extrabold text-slate-900 text-base">Detalle del Ticket</h3>
+      <p><strong>Asunto:</strong> <span id="det-asunto"></span></p>
+      <p><strong>Descripción:</strong> <span id="det-desc" class="text-slate-600"></span></p>
+      <p><strong>Especialista:</strong> <span id="det-tec" class="font-semibold text-sky-700"></span></p>
+      <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-1.5">
+        <p><strong>Diagnóstico Técnico:</strong> <span id="det-diag" class="text-slate-600"></span></p>
+        <p><strong>Causa Raíz / Solución:</strong> <span id="det-causa" class="text-emerald-700 font-medium"></span></p>
+      </div>
+      <button data-action="cerrarModalDetalle" class="w-full bg-slate-900 text-white font-bold py-2 rounded-lg">Cerrar</button>
+    </div>
+  </div>
+<script src="./startup.js"></script>
+<script type="module" src="./dashboard.js"></script>
+</body></html>
