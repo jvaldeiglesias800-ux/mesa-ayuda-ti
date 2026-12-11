@@ -8,7 +8,7 @@ const repository = new TicketRepository();
 const assignment = new LeastLoadAssignment();
 let state = repository.load();
 let usuarioActual = auth.current();
-const allowedViews = { solicitante: ['nuevo','bandeja'], analista: ['dashboard','bandeja','nuevo','tecnicos'], admin: ['dashboard','bandeja','nuevo','tecnicos','historial'] };
+const allowedViews = { solicitante: ['nuevo','bandeja'], analista: ['dashboard','bandeja','nuevo'], admin: ['dashboard','bandeja','nuevo','tecnicos','historial'] };
 
 function renderizarTodo() { renderView(state, usuarioActual, obtenerCargaTecnico); }
 function guardarEstado() { repository.save(state); }
@@ -49,11 +49,11 @@ function resetearDemo() {
         btnDash.classList.remove("hidden");
         btnBandeja.classList.remove("hidden");
         btnNuevo.classList.remove("hidden");
-        btnTecnicos.classList.remove("hidden");
+        btnTecnicos.classList.add("hidden");
         btnHistorial.classList.add("hidden");
-        document.getElementById("lbl-bandeja").textContent = "Bandeja de Incidentes";
-        document.getElementById("titulo-bandeja").textContent = "Bandeja Operativa de Soporte TI";
-        document.getElementById("subtitulo-bandeja").textContent = "Atención de incidencias asignadas, diagnóstico y cierre técnico.";
+        document.getElementById("lbl-bandeja").textContent = "Mis Incidentes Asignados";
+        document.getElementById("titulo-bandeja").textContent = "Bandeja Operativa de Soporte TI (Mis Tickets)";
+        document.getElementById("subtitulo-bandeja").textContent = "Atención de incidencias asignadas a mi cola, diagnóstico y cierre técnico.";
       } else {
         // Admin ve todo
         [btnDash, btnBandeja, btnNuevo, btnTecnicos, btnHistorial].forEach(b => b.classList.remove("hidden"));
@@ -136,7 +136,7 @@ function resetearDemo() {
     function abrirModalResolver(id) {
  if (!usuarioActual || usuarioActual.rol === "solicitante") return;
       const tk = state.tickets.find(t => t.id === id);
-      if (!tk || (usuarioActual?.rol === "solicitante" && tk.solicitante !== usuarioActual.nombre)) return;
+      if (!tk || (usuarioActual.rol === "analista" && tk.tecnicoNombre.toLowerCase() !== usuarioActual.nombre.toLowerCase())) return;
       document.getElementById("res-id").value = tk.id;
       document.getElementById("res-subtitulo").textContent = `${tk.codigo} | ${tk.asunto} (Asignado a: ${tk.tecnicoNombre})`;
       document.getElementById("res-diagnostico").value = tk.diagnostico || "";
@@ -150,7 +150,7 @@ function resetearDemo() {
     }
     function verDetalleTicket(id) {
       const tk = state.tickets.find(t => t.id === id);
-      if (!tk || (usuarioActual?.rol === "solicitante" && tk.solicitante !== usuarioActual.nombre)) return;
+      if (!tk || (usuarioActual?.rol === "solicitante" && tk.solicitante.toLowerCase() !== usuarioActual.nombre.toLowerCase()) || (usuarioActual?.rol === "analista" && tk.tecnicoNombre.toLowerCase() !== usuarioActual.nombre.toLowerCase())) return;
       document.getElementById("det-codigo").textContent = `${tk.codigo} (${tk.estado})`;
       document.getElementById("det-asunto").textContent = tk.asunto;
       document.getElementById("det-desc").textContent = tk.descripcion;
@@ -168,7 +168,7 @@ function resetearDemo() {
  if (!usuarioActual || usuarioActual.rol === "solicitante") return;
       const id = parseInt(document.getElementById("res-id").value);
       const tk = state.tickets.find(t => t.id === id);
-      if (tk) {
+      if (tk && (usuarioActual.rol === "admin" || tk.tecnicoNombre.toLowerCase() === usuarioActual.nombre.toLowerCase())) {
         tk.estado = "EN PROCESO";
         const ahora = new Date().toISOString().slice(0, 16).replace("T", " ");
         state.historial.unshift({ fecha: ahora, texto: `${tk.codigo} pasó a estado EN PROCESO por ${tk.tecnicoNombre}.` });
@@ -184,7 +184,7 @@ function resetearDemo() {
       const diag = document.getElementById("res-diagnostico").value.trim();
       const causa = document.getElementById("res-causa").value.trim();
       const tk = state.tickets.find(t => t.id === id);
-      if (tk) {
+      if (tk && (usuarioActual.rol === "admin" || tk.tecnicoNombre.toLowerCase() === usuarioActual.nombre.toLowerCase())) {
         tk.estado = "RESUELTO";
         tk.diagnostico = diag;
         tk.causaRaiz = causa;
@@ -196,7 +196,7 @@ function resetearDemo() {
       }
     }
     function toggleTurno(idTecnico) {
- if (!usuarioActual || usuarioActual.rol === "solicitante") return;
+ if (!usuarioActual || usuarioActual.rol !== "admin") return;
       const tec = state.tecnicos.find(t => t.id === idTecnico);
       if (tec) {
         tec.enTurno = !tec.enTurno;

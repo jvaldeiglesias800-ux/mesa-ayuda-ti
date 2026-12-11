@@ -16,7 +16,7 @@ export const USUARIOS_SISTEMA = {
         avatar: "JV",
         rol: "analista",
         rolTexto: "Analista Soporte TI (Panacea)",
-        permisosDesc: "Gestiona tickets asignados, documenta diagnóstico/causa raíz y controla su turno.",
+        permisosDesc: "Visualiza sus indicadores y gestiona únicamente los tickets asignados a su cola.",
         vistaInicial: "bandeja"
       },
       admin: {
